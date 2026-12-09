@@ -22,7 +22,11 @@ extern int simple_open(struct inode *inode, struct file *file);
  * Date:   Wed Jan 23 17:07:38 2013 -0500
  *
  *     new helper: file_inode(file)
+ *
+ * Renamed via LINUX_BACKPORT() as some vendor 3.4 kernels (e.g. msm)
+ * already carry this helper.
  */
+#define file_inode LINUX_BACKPORT(file_inode)
 static inline struct inode *file_inode(struct file *f)
 {
 	return f->f_path.dentry->d_inode;
